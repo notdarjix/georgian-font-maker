@@ -15,7 +15,23 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert/s
  await tap('.pickProject');assert(await p.isDisabled('#redo'));
  await p.locator('.pickProject').nth(1).tap();await tap('#redo');
  assert.equal(await p.textContent('#formLabel'),'Forms 1/2');
- await p.locator('.closeProject').nth(1).tap();await tap('#discardProject');await p.reload();await p.waitForSelector('.pickProject');
+ await p.locator('.closeProject').nth(1).tap();await tap('#discardProject');
+ // A touch event can return before its click and IndexedDB write complete.
+ // Verify both the visible tab list and the committed workspace before reload.
+ await p.locator('.pickProject').nth(1).waitFor({state:'detached'});
+ const count=await p.evaluate(()=>new Promise((resolve,reject)=>{
+   const open=indexedDB.open('SakidiStudioV1');
+   open.onerror=()=>reject(open.error);
+   open.onsuccess=()=>{
+     const db=open.result;
+     const read=db.transaction('project').objectStore('project').get('latest');
+     read.onsuccess=()=>resolve(read.result?.tabs?.length);
+     read.onerror=()=>reject(read.error);
+     db.close();
+   };
+ }));
+ assert.equal(count,1);
+ await p.reload();await p.waitForSelector('.pickProject');
  assert.equal(await p.locator('.pickProject').count(),1);
  assert.equal(await p.textContent('#family'),'Ink Study');
  console.log('Touch tabs, paste all, redo across tabs and discard',width);

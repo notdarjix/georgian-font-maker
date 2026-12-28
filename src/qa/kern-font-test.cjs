@@ -20,21 +20,24 @@ const assert=require('node:assert/strict'),path=require('node:path');
         for(let i=0;i<buffer.byteLength;i+=4)sum=(sum+view.getUint32(i))>>>0;
         if(sum!==0xb1b0afba)throw Error('Incorrect font checksum');
         const face=new FontFace(name,buffer);await face.load();document.fonts.add(face);
-        const ctx=document.createElement('canvas').getContext('2d');ctx.font='200px '+name;
+        // At 1000 px per em each font unit spans one CSS pixel, even on
+        // systems that round glyph advances to integer pixel positions.
+        const font='1000px '+name;
+        const ctx=document.createElement('canvas').getContext('2d');ctx.font=font;
         const span=document.createElement('span');
-        span.style.cssText='display:inline-block; white-space:pre; font:200px '+name;
+        span.style.cssText='display:inline-block; white-space:pre; font:'+font;
         document.body.append(span);
         const widths=[];
         for(const word of measure){
-          ctx.fontKerning='none';const plain=Math.round(ctx.measureText(word).width*5);
-          ctx.fontKerning='normal';const kerned=Math.round(ctx.measureText(word).width*5);
+          ctx.fontKerning='none';const plain=Math.round(ctx.measureText(word).width);
+          ctx.fontKerning='normal';const kerned=Math.round(ctx.measureText(word).width);
           const ranges=[];
           for(const feature of ['normal','"ss01" 1','"ss02" 1','"ss03" 1']){
             span.style.fontFeatureSettings=feature;
             span.textContent=word;
             span.style.fontKerning='none';const before=span.getBoundingClientRect().width;
             span.style.fontKerning='normal';const after=span.getBoundingClientRect().width;
-            ranges.push(Math.round((after-before)*5));
+            ranges.push(Math.round(after-before));
           }
           const letters=[...word];
           const expected=letters.slice(1).reduce((n,b,i)=>n+(options.kerning[letters[i]+b]||0),0);
