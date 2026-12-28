@@ -3,6 +3,7 @@
   'use strict';
   if(!window.GFMVariation&&typeof module==='object'&&module.exports)require('./variation.js');
   if(!window.GFMInk&&typeof module==='object'&&module.exports)require('./ink.js');
+  if(!window.GFMRights&&typeof module==='object'&&module.exports)require('./rights.js');
 
   function tooComplex(char) {
     return new Error(`The outline of “${char}” is too complex for OpenType. Increase Cleanup or Smoothing and try again.`);
@@ -342,6 +343,10 @@
     if(!natural)font.tables.gsub = substitutions(letters, project.contextual !== false);
     font.names.uniqueID = { en: '1.000;' + ascii + '-Regular' };
     const tables = Object.fromEntries(font.toTables().tables.map(t => [t.tableName, t]));
+    if (project.metadata) {
+      const raw={name:Uint8Array.from(tables.name.encode())};
+      if (GFMRights.update(raw,GFMRights.read(font.names),project.metadata)) tables.name={encode:()=>raw.name};
+    }
     if(inkTables)for(const [tag,bytes] of Object.entries(inkTables))tables[tag]={encode:()=>bytes};
     if(natural&&letters.some(g=>g.count>1))tables.GSUB=window.GFMVariation.encode(letters);
     const gpos = positioning(letters, project.kerning);

@@ -11,6 +11,7 @@ function capture(){
 }
 function makeTab(data){
  const t={id:newId(),dirty:false,view:{},formIndex:0,...data,undo:[],redo:[]};
+ restoreRights(t.project);
  if(t.project.sourceFont&&t.project.sourceFont.extension===undefined){
    try{GFMFontIO.validateSource(t.project)}catch{t.project.sourceFont.extension=null}
  }
@@ -181,7 +182,8 @@ function detached(g){
 function copyForms(all){
  const g=glyph();if(!g)return toast('Select a drawing to copy.');
  const list=all?formsOf(baseGlyph()):[g];
- glyphCopy={all,forms:list.map(detached),ch:selected,name:project.name,baseline:project.guides.base,index:formIndex};
+ glyphCopy={all,forms:list.map(detached),ch:selected,name:project.name,baseline:project.guides.base,index:formIndex,
+   from:activeTab.id,sources:GFMRights.transfer(project)};
  const info=selected+' · '+(all?list.length+' forms':'drawing '+(formIndex+1));
  $('clipBadge').textContent=selected+(list.length>1?' × '+list.length:'');$('clipBadge').hidden=false;
  $('pasteDrawing').disabled=false;$('pasteDrawing').title='Paste '+info+' (Ctrl+V)';
@@ -223,6 +225,7 @@ function pasteCopied(){
  const ctx=$('clipPreview').getContext('2d'),g=forms[0],b=bounds(g);
  const scale=Math.min(110/(b.x2-b.x1),104/(b.y2-b.y1));
  ctx.clearRect(0,0,134,128);drawInk(ctx,g,67-scale*(g.x+(b.x1+b.x2)/2),64+scale*(g.y-(b.y1+b.y2)/2),scale);
+ showRights('pasteRights',glyphCopy.from===activeTab.id?'':GFMRights.inspect(project,glyphCopy.sources));
  pasteChoices();pasteBox.showModal();dest.focus()
 }
 function pasteForms(){
@@ -243,7 +246,10 @@ function pasteForms(){
  const [first,...variants]=list,group=groupOf(ch);
  const custom=group==='Custom'&&!project.custom.includes(ch)?[...project.custom,ch]:project.custom;
  const candidate={...project,custom,glyphs:{...project.glyphs,[ch]:{...first,variants}}};
+ if(glyphCopy.from!==activeTab.id&&glyphCopy.sources.length)
+   candidate.sources=GFMRights.combined(GFMRights.sources(project),glyphCopy.sources);
  try{
+   GFMRights.checkProject(candidate);
    if(incoming.some(g=>[g,g.sourceGeometry,g.vector,g.pixelMetrics,g.calligraphy?.metrics].some(v=>v&&Math.abs(v.y)>10000)))throw Error('The shifted drawing is outside the supported range.');
    if(project.sourceFont)buildFont(candidate)
  }catch(e){$('pasteExplanation').textContent='Cannot paste here. '+e.message;return}

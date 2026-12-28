@@ -2,7 +2,7 @@
   "name": "georgian-font-maker",
   "private": true,
   "description": "GFM is an offline Georgian font editor for handwriting, outlines and pixel lettering.",
-  "license": "UNLICENSED",
+  "license": "GPL-3.0-only",
   "engines": { "node": ">=22.12" },
   "scripts": {
     "build": "node src/build.cjs",

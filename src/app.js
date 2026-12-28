@@ -144,7 +144,9 @@ function commitForm(g,append=false){
  put(g);resetView();refresh();persist()
 }
 /* PROJECTS */
+/* METADATA */
 function showForm(title,desc,initial,ok,accept,max=52,summary){
+ showRights('importRights','');
  const panel=$('fontSummary');panel.hidden=!summary;panel.replaceChildren();
  if(summary){
    for(const [label,total] of Object.entries(summary)){
@@ -157,9 +159,7 @@ function showForm(title,desc,initial,ok,accept,max=52,summary){
  $('formDialog').showModal();if(initial!==null){$('entry').focus();$('entry').select()}
 }
 on('cancel',()=>$('formDialog').close());on('help',()=>$('guideDialog').showModal());
-on('projectName',()=>showForm('Font family name','This name appears in the font menu after installation.',project.name,'Rename',name=>{
- if(!name.trim())return 'Enter a name.';before();project={...project,name:name.trim()};refresh();persist()
-}));
+on('projectName',openMetadata);
 on('newFont',()=>showForm('New Georgian font','Start with empty letter boxes in a new project tab.','My Georgian','Create font',name=>{
  if(!name.trim())return 'Enter a name.';switchProject(empty(name.trim()))
 }));
@@ -167,14 +167,20 @@ function download(data,ext,type,name=project.name){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name.replace(/[\\/:*?"<>|]/g,'_')+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 on('save',()=>{saveTab(activeTab);toast('Editable GFM project downloaded.')});
-on('export',async()=>{
+on('export',()=>{
+ const note=GFMRights.inspect(project);
+ if(!note)return exportCurrentFont();
+ showRights('exportRights',note);
+ $('exportReview').showModal()
+});
+async function exportCurrentFont(){
  const active=project,kind=project.sourceFont?.kind||'otf';
  try{const bytes=buildFont(active);const face=new FontFace('GFMCheck',bytes);await face.load();
  if(project!==active)throw Error('Project changed. Export again.');
  const count=alternateCount();
  download(bytes,'.'+kind,'font/'+kind);toast(kind.toUpperCase()+' exported · '+Object.keys(project.glyphs).length+' characters'+(count?' · '+count+' alternate'+(count===1?'':'s'):''))}
  catch(e){toast('Export failed. '+e.message)}
-});
+}
 function validate(p){
  const bad=()=>{throw Error('Choose a valid GFM project file.')};
  if(![1,2].includes(p?.version)||typeof p.name!=='string'||typeof p.proof!=='string'||p.proof.length>256||!Array.isArray(p.custom)||!p.glyphs||!p.guides||!Number.isFinite(p.space))bad();
@@ -202,6 +208,8 @@ function validate(p){
  if(!g||!['x','y','angle','w','h','width','height','advance',...Object.keys(detection)].every(k=>Number.isFinite(g[k])&&Math.abs(g[k])<=10000)||Math.min(g.w,g.h,g.width,g.height)<=0||g.advance<0||typeof g.d!=='string'||!/^[MLQCZ0-9. -]+$/.test(g.d)||(!g.vector&&![g.crop,g.original].every(s=>typeof s==='string'&&s.startsWith('data:image/png;base64,'))))bad();
  }}
  if(p.sourceFont)GFMFontIO.validateSource(p);
+ restoreRights(p);
+ GFMRights.checkProject(p);
  return p
 }
 on('open',()=>$('projectFile').click());
@@ -242,10 +250,13 @@ if(/* MERGE_PREVIEW */false){
          const g=other.glyphs[ch];
          glyphs[ch]={...copy(g),variants:(g.variants||[]).map(copy)}
        }
+       const sources=GFMRights.combined(GFMRights.sources(target),GFMRights.transfer(other));
+       if(sources.length>512)return 'Too many font sources for one project.';
        before();
-       project={...target,glyphs,custom:group==='Custom'?[...new Set([...target.custom,...list])]:target.custom,proof:group==='Mkhedruli'?'ქართული ენა   დედა   ააა':list.slice(0,12).join('')};
+       project={...target,glyphs,sources,custom:group==='Custom'?[...new Set([...target.custom,...list])]:target.custom,proof:group==='Mkhedruli'?'ქართული ენა   დედა   ააა':list.slice(0,12).join('')};
        select(list[0]);resetView();persist();toast('Added '+list.length+' characters. Rename the font before installing a test copy.')
      })
+     showRights('importRights',GFMRights.inspect(target,GFMRights.transfer(other)))
    }catch(e){toast('Could not read the source project. '+e.message)}
  }
 }
@@ -267,9 +278,11 @@ async function openFile(f){
      showForm('Import '+p.name+'?',result.message+'\n\nThe font opens in a new tab.',null,'Import '+result.kind.toUpperCase(),()=>{
        switchProject(p);toast('Font imported. Choose a glyph, then Bézier or Forms.')
      },52,counts)
+     showRights('importRights',GFMRights.inspect(p))
    }else{
      const p=validate(JSON.parse(await f.text()));
      showForm('Open '+p.name+'?','Open the project in a new tab. Your other projects stay open.',null,'Open',()=>{switchProject(p)})
+     showRights('importRights',GFMRights.inspect(p))
    }
  }catch(e){toast(isFont?'Cannot import font. '+e.message:'Choose a valid GFM project or standalone OTF or TTF font.')}
  finally{importing=false;$('open').disabled=false}

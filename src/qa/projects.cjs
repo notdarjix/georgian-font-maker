@@ -57,7 +57,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await open({name:'latin.otf',mimeType:'font/otf',buffer:Buffer.from(latin)});
  const priorLetter=await p.textContent('#letter'),priorLabel=await p.textContent('#formLabel');
  await click('#pasteDrawing');await p.selectOption('#pasteTarget','ა');await click('#applyPaste');await label('Forms 1/3');
- const bytes=await down('#export');
+ await click('#export');
+ assert.match(await p.textContent('#exportRights'),/No license found/);
+ const bytes=await down('#confirmExport');
  const result=await p.evaluate(data=>{
  const f=GFMFontIO.importFont(Uint8Array.from(atob(data),s=>s.charCodeAt(0)));return [f.project.glyphs['ა'].variants.length,f.project.kerning.AV,f.native]
  },bytes.toString('base64'));

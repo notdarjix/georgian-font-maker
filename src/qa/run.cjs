@@ -3,7 +3,7 @@ const {join} = require('node:path');
 
 const browser = process.argv.includes('--browser');
 const suites = browser
-  ? ['projects', 'tab-touch', 'ink-ui', 'kerning-test', 'calligraphy-test', 'nib-test',
+  ? ['metadata', 'projects', 'tab-touch', 'ink-ui', 'kerning-test', 'calligraphy-test', 'nib-test',
      'pixel-test', 'sheets-test', 'register-test', 'bezier-test', 'kern-font-test', 'alt-test', 'mobile']
   : ['ink-font'];
 const failed = [];

@@ -24,6 +24,16 @@ Projects do not sync. Download a .gfm copy before changing devices, switching be
 5. Use **Forms** for up to nine additional drawings of a letter. **Print worksheet** starts at five passes, with a maximum of ten including the base. Set the first pass to continue an existing series. Import numbered sheets in order with **Keep existing**. Enable **Vary forms** for contextual variation across letters and words in apps that support OpenType `calt` and shape across spaces. Choose **Kerning** to adjust ordered pairs in words and sentences.
 6. **Save project** downloads an editable .gfm file. Keep this file for future revisions. **Export font** creates an .otf for new projects and CFF imports, or a .ttf for TrueType imports. Support for kerning and contextual alternates varies by application.
 
+## Font info and ownership
+
+Select **Font info** in the sidebar or under **Tools** on a phone. You can also click the family name. Choose **Apply** to save your edits in the active project. Undo and redo treat the change as one step. The designer, designer website, copyright, license description and license URL are stored in OpenType name records 9, 12, 0, 13 and 14. The fields are optional. The editor uses the English or first available values on import. Review localized names separately when preparing a multilingual release.
+
+**Font rights & GPL** displays the [ownership policy](../FONT-OWNERSHIP.md), editor license and third-party notices offline. The license for the editor does not become the license for your original typeface.
+
+Check **Original source notices** for imported fonts and copied drawings. When you paste between projects, GFM keeps a project-level record of source terms for review. It can include sources from drawings you later replace. The record travels in the editable project. Exported fonts carry the metadata you set. Verify the notices and include required licenses when sharing files.
+
+GFM flags missing, different or potentially restrictive terms at import, paste and export. The check reads metadata without contacting a server. It cannot detect a separate contract, establish ownership, verify permissions for traced work or decide whether two licenses are compatible. Renaming a font or editing its notice does not remove the original obligations.
+
 ## Copy letters between projects
 
 **Open** adds a project or font in its own tab. Use **+** for a blank project. Keep both projects in the same GFM window.

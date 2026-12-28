@@ -114,6 +114,8 @@ function importFont(input,fileName='Imported',sets={}){
  const guides={top,body,base:0,bottom},space=map[32]?round(widths[map[32]][0]*scale):280;
  const proof=glyphs['ა']?'ქართული ენა   დედა   ააა':glyphs.A?'AVATAR   Typography   012345':Object.keys(glyphs).slice(0,15).join('');
  const project={version:2,name,sample:false,contextual:false,custom,glyphs,proof,space,guides,kerning};
+ project.metadata=GFMRights.read(f.names);
+ project.sources=[GFMRights.origin(name,project.metadata)];
  const kind=t.glyf?'ttf':'otf';
  // Only promote a file to a fully editable GFM project if a reconstruction
  // reproduces its complete layout, outline IDs and Unicode mappings.
@@ -281,6 +283,7 @@ function exportFont(p){
  const inkForms=new Map(),prior=t.GFMP&&GFMInk.read(t,f.glyphs.length);
  const adjusted=layout.update(t,ids,src.kerning,p.kerning,unit);
  let updated=adjusted,metricsChanged=false;
+ if(GFMRights.update(t,GFMRights.read(f.names),p.metadata))updated=true;
  const baseline=guides.base;
  for(const [ch,base] of Object.entries(p.glyphs)){
    [base,...base.variants||[]].forEach((g,k)=>{
@@ -387,5 +390,9 @@ function exportFont(p){
  }
  return output
 }
-window.GFMFontIO={importFont,exportFont,validateSource,unpack,growPost};
+function sourceMetadata(p){
+ const {t,b}=validateSource(p);
+ return GFMRights.read(parse(b,t).names)
+}
+window.GFMFontIO={importFont,exportFont,validateSource,unpack,growPost,sourceMetadata};
 })();

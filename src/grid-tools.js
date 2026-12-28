@@ -52,6 +52,7 @@
       const src=sources[Number(ui.reference.value)];
       shape=null;ui.warning.textContent='';
       if(src)try{
+        if(window.GFMRights)ui.warning.textContent=GFMRights.describe(GFMRights.read(src.names))+' · Check tracing and commercial use rights. The guide stays out of the export.';
         const glyph=src.charToGlyph(letter);
         if(!glyph.index||!glyph.path.commands.length)throw Error();
         const box=glyph.getBoundingBox(),unit=src.unitsPerEm;

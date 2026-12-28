@@ -1,0 +1,33 @@
+#fontInfo{align-self:flex-start;padding:0 4px;flex:none;color:var(--sub)}
+#metadataDialog,#rightsDialog{width:min(570px,95vw);padding:0;max-height:94dvh}
+#metadataForm,#rightsDialog[open]{display:flex;flex-flow:column;max-height:93dvh}
+:is(#metadataDialog,#rightsDialog) .heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);flex:none}
+.infoScroll{padding:16px 21px;min-height:0;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.infoScroll .ownerNote{margin:0 0 16px;color:#255848;background:#edf7f3;border-radius:8px;padding:11px 13px;line-height:1.55;font-size:13px}
+.metaFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.metaFields .full{grid-column:1/-1}
+.metaFields label{display:grid;gap:6px;color:#34434f;font-size:13px;font-weight:600}
+.metaFields input[type=text],.metaFields textarea{min-width:0;width:100%;border:1px solid #c8d5d0;border-radius:6px;padding:8px 10px;color:var(--ink);font:400 14px/1.4 "Segoe UI",sans-serif;resize:vertical}
+#licenseHint{font-size:12px;line-height:1.45;color:#53656b;margin:10px 0 0}
+#metadataForm footer{border-top:1px solid var(--line);margin:0;padding:13px 18px;flex:none}
+#metadataError{color:#922f1e;margin-top:6px}
+#fontPolicy,#guidePolicy,#reviewInfo,.infoScroll summary{color:var(--green);font-weight:600}
+.infoScroll details{margin:14px 0 6px}
+.infoScroll summary{cursor:pointer;padding-block:6px;font-size:14px}
+.infoScroll pre{font:13px/1.6 "Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.rightsNote{background:#fff6e5;color:#674712;border:1px solid #efdfb9;border-radius:8px;font-size:13px;line-height:1.5;margin:14px 0 6px;padding:12px;white-space:pre-line;overflow-wrap:anywhere}
+#exportReview p{font-size:13px;line-height:1.5;color:var(--sub)}
+#exportReview,#formDialog,#pasteDialog,#guideDialog{max-height:94dvh;overflow-y:auto}
+@media(max-width:739px),(max-height:535px) and (max-width:1000px){
+ body[data-pane=glyphs] #fontInfo{display:none}
+ #fontInfo{width:100%;height:47px;border:1px solid var(--line);font-size:15px;margin:0}
+}
+@media(max-width:550px){
+ .metaFields{grid-template-columns:minmax(0,1fr)}
+ .metaFields input[type=text],.metaFields textarea{font-size:16px}
+ .infoScroll{padding:12px 14px}
+ #metadataForm footer,#exportReview footer{gap:4px;flex-wrap:wrap}
+ #metadataForm footer{padding:9px}
+ #metadataForm footer button,#exportReview footer button{padding-inline:6px;min-height:40px}
+ #exportReview{padding:16px}
+}

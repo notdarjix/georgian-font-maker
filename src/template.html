@@ -10,7 +10,7 @@
 <body data-pane="canvas">
 <header>
   <div class="brand" title="GFM - Georgian Font Maker"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#106854"/><path fill="white" d="M9 25 12 10 23 7 15 17a3 3 0 1 0 2 2L26 9l2 12-15 6Z"/><path stroke="#fff" stroke-width="1.7" stroke-linecap="round" d="m8 29 19-4"/></svg><div>GFM<small>Georgian Font Maker</small></div></div>
-  <button id="projectName" title="Rename font"><span id="family"></span><i data-i="pencil"></i></button><small id="sample">Sample</small>
+  <button id="projectName" title="Edit font name, designer and license"><span id="family"></span><i data-i="pencil"></i></button><small id="sample">Sample</small>
   <div class="fill"></div>
   <button id="newFont"><i data-i="plus"></i>New font</button>
   <button id="open" title="Open a GFM project or import an OTF or TTF font"><i data-i="folder"></i>Open<span class="fontTypes">GFM · OTF · TTF</span></button>
@@ -44,6 +44,7 @@
   <label>Destination<select id="pasteTarget"></select></label>
   <label>Paste as<select id="pasteMode"></select></label>
   <p id="pasteExplanation" role="status"></p>
+  <div id="pasteRights" class="rightsNote" hidden></div>
   <div class="actions"><button id="clearClip">Clear copy</button><span class="fill"></span><button id="cancelPaste">Cancel</button><button id="applyPaste" class="primary">Paste</button></div>
 </dialog>
 <dialog id="closeProjectDialog" class="projectDialog" aria-labelledby="closeProjectName">
@@ -60,6 +61,7 @@
   <button id="add"><i data-i="plus"></i>Add symbol</button>
   <button id="worksheet" title="Choose a script and worksheet layout"><i data-i="print"></i>Print worksheet</button>
   <button id="calligraphy" title="Draw with an adjustable nib (C)"><i data-i="nib"></i>Calligraphy</button>
+  <button id="fontInfo" title="Edit font metadata and review source licenses"><i data-i="page"></i>Font info</button>
   <div class="fill"></div>
   <div class="importArea"><div class="pg-row"><button id="pixels" class="bordered"><i data-i="pixels"></i>Pixel grid</button><button id="scan" class="bordered" title="Crop a single glyph from a scan"><i data-i="scan"></i>Crop one</button></div><button id="importPage" class="primary"><i data-i="page"></i>Import worksheet</button><div id="dropHint">Drop a font, page or letter here</div></div>
   <div id="projectTools" class="mobileOnly"><h2>Project</h2>
@@ -138,7 +140,45 @@
   </div>
 </aside>
 </main>
-<dialog id="formDialog"><form id="promptForm"><h2 id="formTitle"></h2><div id="fontSummary" hidden></div><p id="description"></p><input id="entry" type="text" autocomplete="off"><div id="formError"></div><footer><button type="button" id="cancel">Cancel</button><button class="primary" id="confirm">Apply</button></footer></form></dialog>
+<dialog id="formDialog"><form id="promptForm"><h2 id="formTitle"></h2><div id="fontSummary" hidden></div><p id="description"></p><div id="importRights" class="rightsNote" hidden></div><input id="entry" type="text" autocomplete="off"><div id="formError"></div><footer><button type="button" id="cancel">Cancel</button><button class="primary" id="confirm">Apply</button></footer></form></dialog>
+<dialog id="metadataDialog" aria-labelledby="metadataTitle">
+ <form id="metadataForm" autocomplete="off">
+  <div class="heading"><h2 id="metadataTitle">Font info</h2><button type="button" id="closeMetadata" aria-label="Close font info"><i data-i="x"></i></button></div>
+  <div class="infoScroll">
+   <p class="ownerNote">You keep your rights in original work. GFM claims no ownership or royalties. The exported font includes the details below.</p>
+   <div class="metaFields">
+    <label class="full">Font family<input id="metaFamily" type="text" maxlength="255" required></label>
+    <label>Designer<input id="metaDesigner" name="designer" type="text" maxlength="2048" placeholder="Name or studio"></label>
+    <label>Designer website<input name="designerURL" type="text" inputmode="url" maxlength="2048" placeholder="https://"></label>
+    <label class="full">Copyright notice<textarea rows="2" name="copyright" maxlength="4096" placeholder="© Year and rights holder"></textarea></label>
+    <label class="full">License description<textarea name="license" rows="3" maxlength="30000" placeholder="Your terms or the applicable license notice"></textarea></label>
+    <label class="full">License URL<input name="licenseURL" type="text" inputmode="url" maxlength="2048" placeholder="https://"></label>
+   </div>
+   <p id="licenseHint" aria-live="polite"></p>
+   <div id="sourceNotes" class="rightsNote" hidden></div>
+   <details id="originalNotices"><summary>Original source notices</summary><div id="sourceList"></div></details>
+   <div id="metadataError" role="alert"></div>
+  </div>
+  <footer><button type="button" id="fontPolicy">Font rights &amp; GPL</button><span class="fill"></span><button id="cancelMetadata" type="button">Cancel</button><button class="primary" id="applyMetadata">Apply</button></footer>
+ </form>
+</dialog>
+<dialog id="exportReview" aria-labelledby="reviewTitle">
+ <h2 id="reviewTitle">Review font permissions</h2>
+ <div id="exportRights" class="rightsNote"></div>
+ <p>These hints use font metadata. Check the original agreements before sharing or selling this font.</p>
+ <footer><button id="reviewInfo">Font info</button><span class="fill"></span><button id="cancelExport">Cancel</button><button id="confirmExport" class="primary">Export font</button></footer>
+</dialog>
+<dialog id="rightsDialog" aria-labelledby="policyTitle">
+ <div class="heading"><h2 id="policyTitle">Font rights &amp; software licenses</h2><button type="button" id="closePolicy" aria-label="Close licenses"><i data-i="x"></i></button></div>
+ <div class="infoScroll">
+  <p class="ownerNote">You retain your rights in the fonts you create. You may keep your original work private, sell it or share it on your terms. Check the rights to anything you import.</p>
+  <details><summary>Font ownership and output permission</summary><pre><!-- FONT-OWNERSHIP.md --></pre></details>
+  <pre><!-- NOTICE --></pre>
+  <details><summary>GNU GPL version 3</summary><pre><!-- LICENSE --></pre></details>
+  <details><summary>opentype.js · MIT</summary><pre><!-- src/LICENSE-opentype.txt --></pre></details>
+  <details><summary>Noto Sans Georgian · SIL OFL 1.1</summary><pre><!-- src/OFL.txt --></pre></details>
+ </div>
+</dialog>
 <dialog id="formsDialog">
  <div class="heading"><h2>Handwriting forms <span id="formCharacter"></span></h2><button id="closeForms" aria-label="Close forms"><i data-i="x"></i></button></div>
  <p id="formIntro">Each letter can have one base and up to nine alternate drawings.</p>
@@ -151,10 +191,12 @@
  <p id="formTip"><b>Vary forms</b> enables contextual alternates in the preview and exported font. Natural variation changes word starts across spaces where the app shapes words together. Stylistic sets ss01–ss09 select passes 2–10 individually.</p>
 </dialog>
 <dialog id="guideDialog"><h2>GFM · Georgian Font Maker</h2>
+<p>You retain your rights in original fonts. Use <b>Font info</b> for designer credits, licensing and source notices. GFM is free software under GNU GPL v3 and comes without warranty.</p>
+<button id="guidePolicy" class="bordered">Font rights, GPL and source</button>
 <p><b>Project tabs.</b> Open a file or choose + to work on another font. Copy drawing (Ctrl+C) takes the selected form. Copy all forms (Ctrl+Shift+C) includes the base and its alternates. Switch tabs, choose a letter and paste (Ctrl+V). Mac users can use Command. Each tab has separate undo and redo stacks until it closes or GFM reloads. Open tabs autosave on this device.</p>
 <p><b>1. Start a project.</b> Choose New font for a blank alphabet. Save project downloads an editable .gfm file with source crops, pixel grids and alternate forms. Open also reads older .sakidi files.</p>
 <p><b>Open a font.</b> Choose Open or drop a standalone .otf or .ttf file. Inspect the import summary, then choose Import font. Select Forms to edit a specific alternate, or Bézier to adjust the vector outline. Repair converts only the selected drawing to ink when you apply a repair.</p>
-<p><b>Preserve layout.</b> Verified GFM fonts support adding and removing letters. Other fonts retain their glyph order and original layout tables, so edit existing forms in place. The preview uses base forms and horizontal pair values for those fonts. Complex substitution rules still run in compatible apps. Save project includes the source font. An edited variable TrueType outline exports as a static default instance.</p>
+<p><b>Preserve layout.</b> Compatible static fonts can accept new letters. Some imported fonts only allow edits to existing forms. The preview shows common horizontal pairs. Check complex shaping in your reading app. A saved project may include the source font. An edited variable TrueType outline exports as a static default instance.</p>
 <p><b>2. Import a sheet.</b> Print a worksheet and paint in dark ink. Include all four targets and the bottom strip in your scan. Import worksheet reads the letter assignments, including alternates. Check each preview and click its character to change the assignment. Older pages need manual alignment and layout. Crop one handles a single symbol.</p>
 <p><b>3. Refine the shape.</b> Use Repair, threshold and stroke first. Then select Bézier to adjust individual points and curve handles. Returning to the source rebuilds the outline and removes manual point edits. Duplicate the form first if you want both versions.</p>
 <p><b>Calligraphy (C).</b> Draw over a pale reference with a broad, oval, round or brush nib. Choose fixed pressure, speed or stylus pressure. Adjust all ink, just one stroke or only future strokes. Save your project to keep the pen paths editable. Applying new strokes regenerates the outline from the pen drawing.</p>
@@ -179,7 +221,7 @@
 </nav>
 <dialog id="installDialog" aria-labelledby="installTitle">
   <div class="heading"><h2 id="installTitle">Install GFM</h2><button id="closeInstall" aria-label="Close"><i data-i="x"></i></button></div>
-  <p id="releaseInfo">GFM · Project tabs · 10 passes · Four ink levels</p>
+  <p id="releaseInfo">GFM 6 · Font metadata · License review · GPL v3</p>
   <p id="offlineStatus" role="status"></p>
   <button class="primary" id="installNow" hidden><i data-i="install"></i>Install on this device</button>
   <section id="installGuide">
