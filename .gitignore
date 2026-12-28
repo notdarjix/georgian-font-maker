@@ -1,0 +1,47 @@
+# Builds, dependency caches, local servers and QA output
+/GFM*.html
+/gfm-install/
+/dist/
+/node_modules/
+/tmp/
+/test-results/
+/playwright-report/
+*.log
+*.zip
+*.tar
+
+# Private inputs and exported files
+/output/
+/scans/
+/projects/
+/fonts/
+/gfm-private/
+/src/hand/
+*.gfm
+*.sakidi
+*.otf
+*.ttf
+!src/NotoSansGeorgian.ttf
+*.woff*
+*.pdf
+*.png
+!docs/editor.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.webp
+*.heic
+*.svg
+*.tar.gz
+
+# Local configuration
+.env*
+.npmrc
+*.key
+*.pem
+*.pfx
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

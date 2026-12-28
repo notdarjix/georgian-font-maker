@@ -1,0 +1,146 @@
+/* Touch screens. Keep a scrollable inspector separate from the drawing surface. */
+@media screen and (any-pointer:coarse) and (min-width:740px) {
+  main button, header button, button:is(#help,#closePaint), #formDialog button, #formsDialog button, #paintDialog button,
+  #guideDialog button, #kernDialog button, #pageDialog button, #wsDialog button, #bezierDialog button, #pixelDialog button, #scanDialog button {
+    min-height:40px;
+    min-width:40px;
+    touch-action:manipulation;
+    -webkit-user-select:none;
+    user-select:none;
+  }
+  main canvas, #bezierDialog canvas, #pixelDialog canvas, #scanDialog canvas, #paintDialog canvas, #pageDialog canvas {
+    -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;
+  }
+  header {padding:0 12px; gap:4px}
+  .brand {padding-right:14px}
+  #tiles {gap:5px}
+  #tiles button {aspect-ratio:auto; min-width:0; height:clamp(40px,5.2dvh,48px)}
+  #script {margin:10px 0; height:40px; font-size:15px}
+  .left {padding:12px 12px 0}
+  .left #worksheet {margin-bottom:1px}
+  .left #add {margin-top:5px}
+  .left #calligraphy {flex:none}
+  .importArea {padding:10px 0 11px}
+  #dropHint {display:none}
+  .importArea .pg-row i {display:none}
+  #toolbar,#viewBar {gap:3px}
+  #toolbar button,#viewBar button {min-width:39px}
+  #viewBar {bottom:8px; padding:3px}
+  #proof {padding:8px 12px 3px; min-height:139px}
+  #proof #editProof,#proof #kerning,.right #kernLink,#proof #size {min-height:37px}
+  #proof #variation {min-height:38px}
+  #proof .proofTitle {gap:4px}
+  #proof #vary, .k-caption input, #wsDialog input[type=checkbox], #pixelDialog input[type=checkbox], #bezierDialog .bz-check input {width:18px;height:18px}
+  .right .num, #bezierDialog .num {height:38px}
+  .right .num input, #bezierDialog .num input[type=number], #entry, #kText, #kValue {font-size:16px}
+  .right .num {gap:1px; padding-left:7px}
+  .right .num input {padding:0 5px 0 0}
+  .right .num input::-webkit-inner-spin-button {appearance:none; margin:0}
+  .right #dimensions {grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr); gap:3px}
+  .right .slider {margin-top:7px}
+  .right .slider .num {height:33px; padding:0}
+  .right #panel .heading {height:36px;margin-bottom:6px}
+  .right #presets {gap:4px}
+  .right #presets button {min-width:0}
+  .right input[type=range], #brush, #kSlider, #pgThreshold {height:28px;touch-action:none;margin-top:1px}
+  .right input[type=range]::-webkit-slider-thumb, #brush::-webkit-slider-thumb, #kSlider::-webkit-slider-thumb, #pgThreshold::-webkit-slider-thumb {width:21px;height:21px;margin-top:-8px}
+  #guideDialog, #paintDialog {max-height:94dvh}
+  #formsDialog #formSources {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #formsDialog #formSources button {font-size:14px}
+  #paintTools {flex-wrap:wrap}
+  #paper {height:55dvh}
+  #pixelDialog .px-body {grid-template-columns:minmax(0,1fr) 270px}
+  #pixelDialog .px-right {padding:12px; gap:8px}
+  #pixelDialog .px-right label {min-height:35px}
+  #pixelDialog .px-tools button {min-width:0}
+  #pixelDialog .px-bar {padding:8px 12px}
+  #pixelDialog [data-px=size], #wsDialog select, #pageDialog select, #paintScale, #kernDialog select {min-height:39px}
+  #bezierDialog .bz-tools {padding:6px}
+  #bezierDialog .bz-tools .bz-rule {display:none}
+  #bezierDialog .bz-check {min-height:34px}
+  #bezierDialog .bz-toggles {padding:5px 12px}
+  #bezierDialog .bz-side button {padding:0 5px}
+  #bezierDialog .bz-side .num {padding-left:5px}
+  #bezierDialog .bz-side .num input[type=number] {padding-right:4px}
+  #kernDialog .k-stepper input {height:40px}
+  #kernDialog .k-stepper button {padding:0 6px}
+  #kernDialog .k-caption label {min-height:38px}
+  #kText {height:40px}
+  #pgList .pg-card input[type=checkbox] {width:20px;height:20px}
+}
+@media screen and (any-pointer:coarse) and (min-width:740px) and (max-width:1160px) {
+  main {grid-template-columns:216px minmax(0,1fr) 245px}
+  #toolbar #letterName, #toolbar #unicode, #toolbar .divider, #toolbar #forms i {display:none}
+  #toolbar {padding:0 7px; gap:2px}
+  #toolbar #forms {margin:0; padding:0 6px}
+  #toolbar button#repair,#toolbar button#bezier {font-size:12px;gap:4px}
+  .right #panel,.right #guidePanel {padding:10px 11px 18px}
+  .right .block {padding-top:10px; margin-top:12px}
+  .right #spacing {margin-top:6px}
+  #tiles {grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px}
+}
+@media screen and (any-pointer:coarse) and (min-width:740px) and (max-width:970px) {
+  #sample, .brand small {display:none}
+  header button {padding:0 6px}
+  #family {max-width:17vw}
+  #pixelDialog .px-body {grid-template-columns:minmax(0,1fr) 250px}
+  #pixelDialog .px-bar {gap:5px; padding:8px}
+  #pixelDialog .px-bar button {padding:0 6px}
+  #pixelDialog .px-right {padding:10px}
+  #kernDialog .k-body {grid-template-columns:184px minmax(0,1fr)}
+  #kernDialog #kAdjust b, #kernDialog #kMissing {display:none}
+  #kernDialog .k-context {padding:8px 10px}
+  #kAdjust {padding:7px 10px;gap:6px}
+  #kernDialog .k-caption {gap:7px}
+  #kernDialog .k-caption label {font-size:11px}
+  #kernDialog .k-choose {grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:2px}
+  #proof #missing {display:none}
+}
+@media screen and (any-pointer:coarse) and (min-width:740px) and (max-width:955px) and (orientation:portrait) {
+  /* Give the canvas the full width remaining after the alphabet. */
+  main {grid-template-columns:193px minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(274px,31dvh,324px)}
+  .left {grid-row:1 / span 2}
+  #tiles {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #proof {height:15dvh;min-height:127px}
+  #editProof {font-size:12px;gap:4px}
+  .right {grid-column:2;border-top:1px solid var(--line);border-left:0}
+  #tabs {height:43px}
+  .right #panel:not([hidden]) {
+    display:grid;
+    grid-template-columns:minmax(0,1.12fr) minmax(0,1.04fr) minmax(0,1fr);
+    grid-template-rows:36px 38px 40px 70px 70px;
+    column-gap:11px;
+    row-gap:4px;
+  }
+  .right #panel>.heading,.right #panel>#position,.right #panel>#dimensions,.right #panel>#rotation,.right #panel>#stroke {grid-column:1; margin:0}
+  #panel>#position {grid-row:2}
+  #panel>#dimensions {grid-row:3}
+  #panel>#rotation {grid-row:4}
+  #panel>#stroke {grid-row:5}
+  .right #panel .pairs {gap:4px}
+  .right #panel .num input {font-size:16px}
+  .right #panel .block {border:0; margin:0; padding:0}
+  #panel>.block:has(#presets) {grid-column:2; grid-row:1/4}
+  #panel>.block:has(#spacing) {grid-column:2; grid-row:4/6}
+  #panel #presets {gap:2px; margin-top:11px}
+  #panel #presets button {font-size:11px}
+  #panel #spacing {grid-template-columns:1fr;gap:4px}
+  #spacing .num {padding-right:5px}
+  #panel #inkPanel,#panel #pixelPanel,#panel #vectorPanel,#panel #penPanel,#panel #fontSource {grid-column:3;grid-row:1/6}
+  #panel #inkPanel h2,#panel>.block:has(#presets) h2 {line-height:36px}
+  #panel #inkPanel .slider {margin:7px 0 0}
+  #panel .slider {font-size:12px;gap:0 4px;grid-template-columns:auto 55px;margin-top:2px}
+  #panel #svgOut {grid-column:3; grid-row:6; margin:0;padding:0 2px}
+  #panel .actions {grid-column:1/3; grid-row:6; justify-content:flex-start; gap:6px}
+  #guidePanel:not([hidden]) {display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}
+  #guidePanel #guideFields {grid-column:2;grid-row:1/6}
+  #guidePanel p {font-size:12px;margin:5px 0}
+}
+@media screen and (any-pointer:coarse) and (min-width:740px) and (max-width:955px) and (orientation:landscape) {
+  main {grid-template-columns:176px minmax(0,1fr) 214px}
+  #tiles {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #toolbar button#bezier,#toolbar button#repair {font-size:0;gap:0}
+  #toolbar button {min-width:36px}
+  #toolbar {padding:0 2px}
+  #proof {min-height:120px}
+}

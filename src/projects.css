@@ -1,0 +1,51 @@
+#workspaceBar{--bar:44px;display:flex;align-items:center;flex:none;padding:0 13px 0 14px;height:var(--bar);background:#f4f7f6;border-bottom:1px solid var(--line);gap:5px}
+#projectStrip{display:flex;align-self:stretch;min-width:0;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:thin;gap:3px;padding-top:5px}
+.projectTab{display:flex;align-items:center;flex:none;max-width:240px;border-radius:8px 8px 0 0;border:1px solid transparent;border-bottom:0;position:relative;color:#4d605b}
+.projectTab:hover{background:#e6efec}
+.projectTab.current{color:var(--green);background:white;border-color:var(--line);box-shadow:inset 0 2px var(--green)}
+#workspaceBar button{height:32px;min-height:0;padding:0 9px;gap:6px}
+#workspaceBar .pickProject{height:100%;padding:0 5px 0 13px;min-width:0;outline-offset:-3px}
+#workspaceBar .pickProject:hover{background:transparent}
+.projectTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.changeDot{display:none;flex:none;width:7px;height:7px;border-radius:50%;background:#c97621}
+.unsaved .changeDot{display:inline-block}
+#workspaceBar .closeProject{width:27px;height:27px;margin:0 4px 0 0;flex:none;color:#567069;font:18px/1 "Segoe UI",sans-serif}
+#workspaceBar .closeProject:hover{color:#9c3222;background:#ffede7}
+#workspaceBar #addProject{color:#46635d;width:32px;flex:none;padding:0}
+#workspaceBar .tabActions{display:flex;align-items:center;gap:2px;margin-left:auto;flex:none}
+.tabActions svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#workspaceBar #pasteDrawing{background:white;border-color:#cfddd7;color:var(--green)}
+#workspaceBar #pasteDrawing:enabled{background:#e1f1eb;border-color:#b3d7ca}
+#clipBadge{font:14px GFMReference,"Segoe UI",sans-serif}
+.projectDialog{width:min(420px,94vw);max-height:90dvh;overflow:auto;overflow-wrap:anywhere}
+.projectDialog p{color:#536661;font-size:14px;line-height:1.55}
+.projectDialog .actions{gap:4px;margin-top:18px;flex-wrap:wrap}
+.projectDialog label{display:grid;gap:6px;font-weight:600;font-size:13px;margin-top:14px}
+.projectDialog select{font-size:14px;font-weight:400;width:100%;min-width:0;height:40px;padding:0 8px}
+#clipSummary{background:#f3f7f5;display:flex;align-items:center;gap:14px;margin-top:18px;padding:12px;border-radius:9px}
+#clipName{overflow-wrap:anywhere}
+#clipPreview{width:67px;flex:none;background:white;border:1px solid var(--line);border-radius:7px}
+#clipDetails{margin:4px 0 0;font-size:13px}
+#pasteExplanation{font-size:13px;margin:12px 0 0}
+#discardProject{color:#a54532}
+#clearClip{color:#526663}
+@media screen and (min-width:740px) and (min-height:536px),screen and (min-width:1001px){
+ body>main{height:calc(100dvh - 110px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+}
+@media(max-width:1050px){.longCopy{display:none}}
+@media(max-width:739px),(max-height:535px) and (max-width:1000px){
+ #workspaceBar{padding:0 5px;gap:1px;--bar:43px}
+ #projectStrip{padding-top:2px;scrollbar-width:none}
+ .projectTab{max-width:min(168px,36vw)}
+ #workspaceBar .pickProject{padding:0 2px 0 8px;gap:4px;font-size:12px}
+ #workspaceBar .closeProject{height:36px;width:28px;padding:0;margin:0}
+ #workspaceBar .tabActions{gap:1px}
+ #workspaceBar .tabActions button{min-height:39px;min-width:41px;padding:0 5px;flex-direction:column;gap:1px;font-size:10px}
+ #workspaceBar #copyLetter>span{font-size:0}
+ #workspaceBar #copyLetter>span:after{content:'Copy all';font-size:10px}
+ #workspaceBar #clipBadge{display:none}
+ .projectDialog{padding:18px}
+ .projectDialog .actions button{padding:0 7px}
+}
+@media(max-width:395px){#closeProjectDialog .actions{display:grid;grid-template-columns:1fr 1fr}#closeProjectDialog .fill{display:none}#discardProject{grid-column:1/-1;grid-row:2}}
+@media print{#workspaceBar{display:none!important}}

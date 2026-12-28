@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#106854">
+<title>GFM - Georgian Font Maker</title>
+<style>/* STYLES */</style>
+</head>
+<body data-pane="canvas">
+<header>
+  <div class="brand" title="GFM - Georgian Font Maker"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#106854"/><path fill="white" d="M9 25 12 10 23 7 15 17a3 3 0 1 0 2 2L26 9l2 12-15 6Z"/><path stroke="#fff" stroke-width="1.7" stroke-linecap="round" d="m8 29 19-4"/></svg><div>GFM<small>Georgian Font Maker</small></div></div>
+  <button id="projectName" title="Rename font"><span id="family"></span><i data-i="pencil"></i></button><small id="sample">Sample</small>
+  <div class="fill"></div>
+  <button id="newFont"><i data-i="plus"></i>New font</button>
+  <button id="open" title="Open a GFM project or import an OTF or TTF font"><i data-i="folder"></i>Open<span class="fontTypes">GFM · OTF · TTF</span></button>
+  <button id="save" title="Save project" class="bordered"><i data-i="save"></i><span>Save<span class="fullLabel"> project</span></span></button>
+  <button id="export" title="Export font" class="primary"><i data-i="download"></i><span>Export<span class="fullLabel"> font</span></span></button>
+  <button id="install" title="Install GFM and check offline access" aria-label="Install GFM and check offline access"><i data-i="install"></i><span>Install</span></button>
+  <button id="help" title="Quick guide and shortcuts" aria-label="Help"><i data-i="help"></i></button>
+  <input type="file" id="projectFile" accept=".gfm,.json,.sakidi,.otf,.ttf,font/otf,font/ttf" hidden>
+</header>
+<div id="workspaceBar">
+  <div id="projectStrip" role="tablist" aria-label="Open projects"></div>
+  <button id="addProject" title="New project tab" aria-label="New project tab"><i data-i="plus"></i></button>
+  <div class="tabActions">
+    <button id="copyDrawing" title="Copy selected drawing (Ctrl+C)" aria-label="Copy selected drawing" disabled>
+      <svg viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h7a1 1 0 0 1 1 1v1"/></svg>
+      <span>Copy<span class="longCopy"> drawing</span></span>
+    </button>
+    <button id="copyLetter" title="Copy letter with all forms (Ctrl+Shift+C)" aria-label="Copy letter with all forms" disabled>
+      <svg viewBox="0 0 20 20"><path d="m2 6 8-4 8 4-8 4zM2 10l8 4 8-4M2 14l8 4 8-4"/></svg>
+      <span><span class="longCopy">Copy </span>all<span class="longCopy"> forms</span></span>
+    </button>
+    <button id="pasteDrawing" title="Paste copied drawings (Ctrl+V)" aria-label="Paste copied drawings" disabled>
+      <svg viewBox="0 0 20 20"><rect x="7" y="2" width="6" height="4" rx="1"/><path d="M7 4H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M7 10h6m-6 4h5"/></svg>
+      <span>Paste</span><b id="clipBadge" hidden></b>
+    </button>
+  </div>
+</div>
+<dialog id="pasteDialog" aria-labelledby="pasteTitle" class="projectDialog">
+  <h2 id="pasteTitle">Paste drawings</h2>
+  <div id="clipSummary"><canvas id="clipPreview" width="134" height="128"></canvas><div><strong id="clipName"></strong><p id="clipDetails"></p></div></div>
+  <label>Destination<select id="pasteTarget"></select></label>
+  <label>Paste as<select id="pasteMode"></select></label>
+  <p id="pasteExplanation" role="status"></p>
+  <div class="actions"><button id="clearClip">Clear copy</button><span class="fill"></span><button id="cancelPaste">Cancel</button><button id="applyPaste" class="primary">Paste</button></div>
+</dialog>
+<dialog id="closeProjectDialog" class="projectDialog" aria-labelledby="closeProjectName">
+  <h2 id="closeProjectName">Close project?</h2>
+  <p>Closing removes this tab’s local autosave and undo history. Download a project file to keep your changes.</p>
+  <div class="actions"><button id="discardProject">Discard changes</button><span class="fill"></span><button id="cancelClose">Cancel</button><button id="saveClose" class="primary">Save and close</button></div>
+</dialog>
+<main id="editorWorkspace" role="tabpanel" aria-label="Active project">
+<aside class="left">
+  <div id="toolHeading" class="mobileOnly"><h2>Tools</h2><span id="toolGlyph"></span></div>
+  <div class="heading"><h2>Glyphs</h2><span id="count"></span></div>
+  <select id="script" aria-label="Character set"></select>
+  <div id="tiles"></div>
+  <button id="add"><i data-i="plus"></i>Add symbol</button>
+  <button id="worksheet" title="Choose a script and worksheet layout"><i data-i="print"></i>Print worksheet</button>
+  <button id="calligraphy" title="Draw with an adjustable nib (C)"><i data-i="nib"></i>Calligraphy</button>
+  <div class="fill"></div>
+  <div class="importArea"><div class="pg-row"><button id="pixels" class="bordered"><i data-i="pixels"></i>Pixel grid</button><button id="scan" class="bordered" title="Crop a single glyph from a scan"><i data-i="scan"></i>Crop one</button></div><button id="importPage" class="primary"><i data-i="page"></i>Import worksheet</button><div id="dropHint">Drop a font, page or letter here</div></div>
+  <div id="projectTools" class="mobileOnly"><h2>Project</h2>
+    <button data-action="newFont"><i data-i="plus"></i>New font</button>
+    <button data-action="help"><i data-i="help"></i>Quick guide</button>
+    <button data-action="install"><i data-i="install"></i>Install &amp; offline access</button>
+  </div>
+</aside>
+<section class="center">
+  <div id="toolbar">
+    <div id="letter"></div><b id="letterName"></b><code id="unicode"></code>
+    <button id="forms" class="bordered" title="Manage handwriting forms for this letter"><i data-i="forms"></i><span id="formLabel">Forms</span></button>
+    <div class="fill"></div>
+    <button id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><i data-i="undo"></i></button>
+    <button id="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><i data-i="redo"></i></button>
+    <div class="divider"></div>
+    <button id="move" class="active" title="Select and move (V)" aria-label="Move"><i data-i="pointer"></i></button>
+    <button id="pan" title="Pan (H or hold Space)" aria-label="Pan"><i data-i="hand"></i></button>
+    <div class="divider"></div>
+    <button id="repair" title="Paint or erase parts of the scan"><i data-i="pencil"></i>Repair</button>
+    <button id="bezier" class="active" title="Edit Bézier curves and outline points (B)"><i data-i="curve"></i>Bézier</button>
+  </div>
+  <div id="stage">
+    <canvas id="board" tabindex="0" aria-label="Glyph canvas. Use arrows to move, Shift for larger steps."></canvas>
+    <div id="viewBar">
+      <button id="lines" class="active" title="Toggle guides" aria-label="Toggle guides"><i data-i="ruler"></i></button>
+      <button id="grid" class="active" title="Toggle grid" aria-label="Toggle grid"><i data-i="grid"></i></button>
+      <div class="divider"></div>
+      <button id="minus" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button>
+      <button id="zoom" title="Reset view">100%</button>
+      <button id="plus" title="Zoom in" aria-label="Zoom in"><i data-i="plus"></i></button>
+      <button id="fit" title="Fit writing area" aria-label="Fit view"><i data-i="fit"></i></button>
+    </div>
+    <button id="place" class="primary" hidden><i data-i="scan"></i>Crop from scan</button>
+  </div>
+  <section id="proof">
+    <div class="proofTitle"><h2>Live preview</h2><button id="editProof" title="Edit preview text"><i data-i="pencil"></i>Edit text</button><button id="kerning" class="active" title="Adjust letter pairs (K)"><i data-i="kern"></i>Kerning</button><div class="fill"></div><small id="missing"></small><label id="variation" title="Use contextual alternates in the preview and exported font"><input type="checkbox" id="vary">Vary forms</label><select id="size" aria-label="Preview size"><option>32 px</option><option>48 px</option><option selected>64 px</option><option>80 px</option><option>96 px</option><option>120 px</option></select></div>
+    <div id="proofScroll"><canvas id="preview" title="Click to edit preview text"></canvas></div>
+  </section>
+</section>
+<aside class="right">
+  <div id="tabs"><button id="glyphTab" class="selected">Glyph</button><button id="guidesTab">Guides</button></div>
+  <div id="panel">
+   <div class="heading"><h2>Transform</h2><button id="reset" title="Reset glyph adjustments" aria-label="Reset adjustments"><i data-i="reset"></i></button></div>
+   <div class="pairs" id="position"></div>
+   <div class="pairs" id="dimensions"></div>
+   <div id="rotation"></div>
+   <div id="stroke"></div>
+   <div id="fontSource" class="block" hidden><h2 id="outlineType">Font outline</h2><p id="outlineHint"></p></div>
+   <div class="block" id="vectorPanel" hidden><h2>Edited outline</h2><p>Ink and grid changes regenerate the outline. Your original source is still available.</p><button id="retrace" class="bordered">Return to source</button></div>
+   <div class="block">
+     <h2>Fit to guides</h2>
+     <div id="presets"></div>
+   </div>
+   <div class="block">
+    <div class="heading"><h2>Spacing</h2><button id="kernLink" title="Edit pair spacing"><i data-i="kern"></i>Kerning</button></div>
+    <div class="pairs" id="spacing"></div>
+   </div>
+   <div class="block" id="inkPanel">
+    <h2>Ink detection</h2>
+    <div id="ink"></div>
+   </div>
+   <div class="block" id="pixelPanel" hidden><h2>Pixel grid</h2><p id="pixelInfo"></p><button id="editPixels" class="bordered"><i data-i="pixels"></i>Edit cells</button></div>
+   <div class="block" id="penPanel" hidden><h2>Calligraphy</h2><p id="penInfo"></p><button id="editPen" class="bordered"><i data-i="nib"></i>Edit strokes</button></div>
+   <div class="block actions"><button id="replace" class="bordered"><i data-i="scan"></i>Replace crop</button><button id="remove" title="Remove glyph" aria-label="Remove glyph"><i data-i="trash"></i></button></div>
+   <button id="svgOut"><i data-i="download"></i>Save outline as SVG</button>
+  </div>
+  <div id="guidePanel" hidden>
+    <h2>Writing lines</h2>
+    <p>Drag a horizontal line on the canvas or enter its height in font units. Higher values move lines up.</p>
+    <div id="guideFields"></div>
+    <p id="em"></p>
+    <button id="resetGuides" class="bordered"><i data-i="reset"></i>Reset guides</button>
+    <div class="block"><h2>Word spacing</h2><div id="wordSpace"></div></div>
+    <p>All letters share these guides. Changing the baseline moves the origin for export. Use Fit to guides on each glyph to resize the ink.</p>
+  </div>
+</aside>
+</main>
+<dialog id="formDialog"><form id="promptForm"><h2 id="formTitle"></h2><div id="fontSummary" hidden></div><p id="description"></p><input id="entry" type="text" autocomplete="off"><div id="formError"></div><footer><button type="button" id="cancel">Cancel</button><button class="primary" id="confirm">Apply</button></footer></form></dialog>
+<dialog id="formsDialog">
+ <div class="heading"><h2>Handwriting forms <span id="formCharacter"></span></h2><button id="closeForms" aria-label="Close forms"><i data-i="x"></i></button></div>
+ <p id="formIntro">Each letter can have one base and up to nine alternate drawings.</p>
+ <button class="bordered" id="upgradeVariation" hidden>Use natural word variation</button>
+ <div id="formCards"></div>
+ <div class="block" id="addFormOptions"><h2 id="nextForm"></h2>
+ <div id="formSources">
+ <button id="fromScan" class="bordered"><i data-i="scan"></i>Scan</button><button id="fromPen" class="bordered"><i data-i="pencil"></i>Draw</button><button id="fromPixels" class="bordered"><i data-i="pixels"></i>Pixels</button><button id="fromCopy" class="bordered"><i data-i="forms"></i>Duplicate</button><button id="fromNib" class="bordered"><i data-i="nib"></i>Calligraphy</button>
+ </div></div>
+ <p id="formTip"><b>Vary forms</b> enables contextual alternates in the preview and exported font. Natural variation changes word starts across spaces where the app shapes words together. Stylistic sets ss01–ss09 select passes 2–10 individually.</p>
+</dialog>
+<dialog id="guideDialog"><h2>GFM · Georgian Font Maker</h2>
+<p><b>Project tabs.</b> Open a file or choose + to work on another font. Copy drawing (Ctrl+C) takes the selected form. Copy all forms (Ctrl+Shift+C) includes the base and its alternates. Switch tabs, choose a letter and paste (Ctrl+V). Mac users can use Command. Each tab has separate undo and redo stacks until it closes or GFM reloads. Open tabs autosave on this device.</p>
+<p><b>1. Start a project.</b> Choose New font for a blank alphabet. Save project downloads an editable .gfm file with source crops, pixel grids and alternate forms. Open also reads older .sakidi files.</p>
+<p><b>Open a font.</b> Choose Open or drop a standalone .otf or .ttf file. Inspect the import summary, then choose Import font. Select Forms to edit a specific alternate, or Bézier to adjust the vector outline. Repair converts only the selected drawing to ink when you apply a repair.</p>
+<p><b>Preserve layout.</b> Verified GFM fonts support adding and removing letters. Other fonts retain their glyph order and original layout tables, so edit existing forms in place. The preview uses base forms and horizontal pair values for those fonts. Complex substitution rules still run in compatible apps. Save project includes the source font. An edited variable TrueType outline exports as a static default instance.</p>
+<p><b>2. Import a sheet.</b> Print a worksheet and paint in dark ink. Include all four targets and the bottom strip in your scan. Import worksheet reads the letter assignments, including alternates. Check each preview and click its character to change the assignment. Older pages need manual alignment and layout. Crop one handles a single symbol.</p>
+<p><b>3. Refine the shape.</b> Use Repair, threshold and stroke first. Then select Bézier to adjust individual points and curve handles. Returning to the source rebuilds the outline and removes manual point edits. Duplicate the form first if you want both versions.</p>
+<p><b>Calligraphy (C).</b> Draw over a pale reference with a broad, oval, round or brush nib. Choose fixed pressure, speed or stylus pressure. Adjust all ink, just one stroke or only future strokes. Save your project to keep the pen paths editable. Applying new strokes regenerates the outline from the pen drawing.</p>
+<p><b>4. Set the writing lines.</b> Use Guides to position the four lines. Fit a glyph to the body, tall, low or full range. Drag the shape or its corner handles. X and Y locate its center. Advance sets where the next letter begins.</p>
+<p><b>5. Paint pixels.</b> Choose a grid from 8 × 8 to 64 × 64. Zoom and use Pan to move. Choose a square or triangle and set Ink opacity before painting. Repaint a cell to change it. Preview solid fallback shows how the font looks without color support. Load font lets you trace a local TTF or OTF. Sample opacity affects only the guide. For a scan, crop the entire grid including empty cells.</p>
+<p><b>6. Vary your handwriting.</b> Worksheets start at five passes. Each letter can have ten drawings including the base. Use Start at pass for later sheets and import them in order. Choose Forms to edit individual drawings. Vary forms changes the preview and OpenType export. Repeated words can vary in apps that apply contextual alternates across spaces.</p>
+<p><b>7. Adjust pairs.</b> Open Kerning (K) and type a sentence. Click between two letters in the rendered preview or use the two letter menus. Drag the right letter, or use the arrow keys and Shift for larger steps. Negative values tighten the pair, positive values open it up. Apply changes saves the adjustments for all forms of each ordered pair.</p>
+<p><b>8. Test your words.</b> Gray letters are placeholders. Export font downloads OTF for new projects and OTF imports, or TTF for imported TrueType outlines. The scan and grid set the original detail. Save the project too for future corrections.</p>
+<p><b>Shortcuts</b> &nbsp; Arrows move by 1 unit, Shift by 10. Scroll to zoom, hold Space to pan. Ctrl+Z / Ctrl+Y undo and redo. Ctrl+S saves.</p>
+<footer><button class="primary" onclick="this.closest('dialog').close()">Got it</button></footer></dialog>
+<dialog id="paintDialog">
+ <div class="heading"><h2>Repair ink</h2><button id="closePaint" aria-label="Close"><i data-i="x"></i></button></div>
+ <div id="paintTools"><button id="draw" class="active"><i data-i="pencil"></i>Paint</button><button id="erase"><i data-i="eraser"></i>Erase</button><label>Size <input id="brush" type="range" min="1" max="65" value="12"></label><button id="paintUndo" title="Undo stroke"><i data-i="undo"></i></button><button id="restore">Original crop</button><div class="fill"></div><select id="paintScale" aria-label="Repair zoom"><option value="1">Fit</option><option value="2">2×</option><option value="4">4×</option></select></div>
+ <div id="paper"><canvas id="paint"></canvas></div>
+ <footer><button id="cancelPaint">Cancel</button><button class="primary" id="applyPaint">Apply repairs</button></footer>
+</dialog>
+<nav class="mobileOnly" id="mobileNav" aria-label="Editor panels">
+  <button data-pane="canvas" aria-pressed="true"><i data-i="nib"></i>Canvas</button>
+  <button data-pane="glyphs" aria-pressed="false"><i data-i="grid"></i>Glyphs</button>
+  <button data-pane="adjust" aria-pressed="false"><i data-i="adjust"></i>Adjust</button>
+  <button data-pane="tools" aria-pressed="false"><i data-i="tools"></i>Tools</button>
+</nav>
+<dialog id="installDialog" aria-labelledby="installTitle">
+  <div class="heading"><h2 id="installTitle">Install GFM</h2><button id="closeInstall" aria-label="Close"><i data-i="x"></i></button></div>
+  <p id="releaseInfo">GFM · Project tabs · 10 passes · Four ink levels</p>
+  <p id="offlineStatus" role="status"></p>
+  <button class="primary" id="installNow" hidden><i data-i="install"></i>Install on this device</button>
+  <section id="installGuide">
+    <p><b>iPhone and iPad</b><br>Open the link in Safari. Choose Share, then Add to Home Screen. Turn on Open as Web App if shown and tap Add.</p>
+    <p><b>Android</b><br>In Chrome, open the menu and choose Add to Home screen, then Install. Some versions show Install app directly.</p>
+    <p><b>Windows and other computers</b><br>In Edge or Chrome, use the Install icon in the address bar. On Windows, right-click the installed GFM icon on the taskbar and choose Pin to taskbar.</p>
+  </section>
+  <p>Autosaves stay in this browser or app. Use <b>Save project</b> to keep a .gfm copy, then <b>Open</b> it on another device.</p>
+  <footer><button class="bordered" id="retryOffline" hidden>Retry offline setup</button><button class="primary" id="doneInstall">Done</button></footer>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<div id="printPages"></div>
+<script>/* LIB */</script>
+<script>/* TRACE */</script>
+<script>/* FONT */</script>
+<script>/* LAYOUT */</script>
+<script>/* FONTIO */</script>
+<script>/* SCAN */</script>
+<script>/* CODE */</script>
+<script>/* REGISTER */</script>
+<script>/* WORKSHEET */</script>
+<script>/* PIXELS */</script>
+<script>/* IMPORT */</script>
+<script>/* BEZIER */</script>
+<script>/* KERNING */</script>
+<script>/* NIB */</script>
+<script>/* CALLIGRAPHY */</script>
+<script>/* APP */</script>
+</body></html>

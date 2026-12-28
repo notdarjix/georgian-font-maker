@@ -1,0 +1,134 @@
+.mobileOnly{display:none}
+#offlineStatus{background:var(--soft);padding:12px 15px;border-radius:9px;color:#165743}
+#installDialog p{font-size:14px}
+#install{color:var(--green)}
+@media(max-width:1240px){#install span{display:none}#install{padding:0 5px}}
+@media(max-width:970px){header .fullLabel{display:none}}
+@media screen{
+ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ main{height:calc(100dvh - 66px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ dialog[open]{max-width:calc(100vw - 12px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+}
+@media screen and (max-width:739px),screen and (max-height:535px) and (max-width:1000px){
+ body{min-width:0;height:100dvh;overflow:hidden;display:flex;flex-direction:column;-webkit-text-size-adjust:100%}
+ body>header{height:54px;flex:none;gap:4px;padding:0 10px}
+ header .brand{padding:0;margin:0;border:0;gap:0}
+ header .brand svg{width:32px}
+ header .brand div,#sample,header #newFont,header #help,header .fullLabel,header #install,header .fontTypes{display:none}
+ header #projectName{padding:0 4px;gap:3px;font-size:14px;flex:1;justify-content:flex-start}
+ header #family{max-width:none}
+ header button{padding:0 9px;font-size:14px}
+ header #open i,header #save i,header #export i{display:none}
+ header .fill{display:none}
+ body button,body select{touch-action:manipulation;min-height:40px}
+ body :is(input[type=text],input[type=number],.num input,#entry,#script,#kText){font-size:16px}
+ body button,body canvas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+ body>main{height:auto;display:flex;flex:1;min-height:0;flex-direction:column}
+ body>main>*{min-width:0;flex:1;border:none}
+ #mobileNav{display:grid;grid-template-columns:repeat(4,1fr);padding:5px 6px;gap:4px;border-top:1px solid var(--line);background:white}
+ #mobileNav button{height:50px;flex-direction:column;gap:2px;font-size:12px;padding:0;color:#4e625d}
+ #mobileNav svg{width:20px;height:20px}
+ #mobileNav [aria-pressed=true]{background:var(--soft);color:var(--green)}
+ body:not([data-pane=adjust]) .right,body:is([data-pane=adjust],[data-pane=canvas]) .left,
+ body:is([data-pane=tools],[data-pane=glyphs]) .center,
+ body[data-pane=glyphs] .left :is(#worksheet,#calligraphy,.importArea),
+ body[data-pane=tools] .left :is(.heading,#script,#tiles,#add,.fill),
+ body[data-pane=adjust] :is(#proof,#viewBar,#toolbar,#place){display:none}
+ body[data-pane=adjust] .center{flex:0 0 38%;border-bottom:1px solid var(--line)}
+ .left{padding:18px}
+ #tiles{gap:7px;grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}
+ #tiles button{height:52px;font-size:25px}
+ #script{height:44px;margin:14px 0}
+ #add{margin:14px 0;font-size:15px}
+ body[data-pane=tools] .left{gap:10px}
+ body[data-pane=tools] #toolHeading{display:flex;align-items:center;justify-content:space-between}
+ #toolGlyph{font:16px GFMReference,"Segoe UI",sans-serif;color:var(--green);padding:5px 10px;background:var(--soft);border-radius:7px}
+ body[data-pane=tools] #projectTools{display:grid;gap:8px;margin-top:10px}
+ #projectTools h2{margin-bottom:4px}
+ .left #calligraphy,.left #worksheet,.left .importArea button,#projectTools button{height:47px;width:100%;border:1px solid var(--line);font-size:15px;margin:0}
+ .left .importArea{position:static;padding:0;border:0}
+ .left .pg-row{margin-bottom:10px}
+ .left .importArea .pg-row i{display:inline-flex}
+ #dropHint,#missing{display:none}
+ #toolbar{padding:0 6px;gap:1px;height:50px}
+ #toolbar button,#toolbar #forms,#viewBar button{min-width:40px;min-height:40px;padding:0 5px}
+ #toolbar #forms{font-size:13px;margin:0}
+ #toolbar #forms i,#toolbar .divider,#toolbar #unicode,#toolbar #letterName{display:none}
+ #viewBar{bottom:9px;padding:3px}
+ #viewBar .divider{margin:0 2px}
+ #proof{height:clamp(124px,19dvh,160px);min-height:0;padding:5px 10px 2px}
+ #proof #size{height:36px;min-height:36px;padding:0 2px}
+ #proof #variation{min-height:40px}
+ #proof .proofTitle{gap:5px}
+ #proof .proofTitle h2{display:none}
+ #proof #editProof{font-size:13px;gap:4px}
+ #proof #vary{width:18px;height:18px}
+ #tabs{height:45px}
+ .right .num{height:41px}
+ .right .slider .num{height:36px}
+ .right #dimensions{grid-template-columns:1fr 40px 1fr}
+ .right #lock{width:100%}
+ body input[type=range]{height:28px;touch-action:none}
+ body input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-9px}
+ #toast{width:max-content;max-width:90%;bottom:calc(70px + env(safe-area-inset-bottom))}
+ body dialog[open]{max-height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;max-width:calc(100vw - 12px - env(safe-area-inset-left) - env(safe-area-inset-right))!important;overflow:auto!important}
+ dialog{padding:16px}
+ dialog h2{font-size:17px}
+ dialog footer,#paintTools{flex-wrap:wrap}
+ #formCards,#formSources{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #formCards button{min-width:0}
+ #paintTools label{margin:0 3px}
+ #paper{height:48dvh}
+ body #wsDialog .wsLayout,body #bezierDialog .bz-layout,.cal-body,#pgAlign,.k-body{display:flex;flex-direction:column;flex:none;min-height:0}
+ body #wsDialog .wsControls,body #bezierDialog .bz-side,.cal-side{overflow:visible;flex:none;border:0}
+ body #wsDialog .wsPreview{height:52dvh;min-height:280px}
+ body #wsDialog .wsPages button[data-ws=zoom]{position:static}
+ body #wsDialog .wsFooter,body #wsDialog .wsHeader,body #bezierDialog .bz-bar,.cal-tools,.cal-under,.cal-header,.cal-footer,.k-head,.k-foot,.k-caption,#kAdjust,.pg-head,.pg-foot,.pg-tools,#pgLegend,body #pixelDialog .px-bar,body #pixelDialog .px-foot{flex-wrap:wrap;padding:8px 10px;gap:5px}
+ body #bezierDialog .bz-left,.cal-work{height:clamp(390px,65dvh,640px);flex:none}
+ body #bezierDialog .bz-tools .bz-rule,.cal-tools .divider,#calMeter{display:none}
+ .cal-side{display:block;max-height:none;padding:12px 16px}
+ .cal-scope label{font-size:14px;gap:5px}
+ #calShapes{margin:10px 0}
+ .cal-footer,.k-foot,.pg-foot,body #bezierDialog .bz-foot,body #wsDialog .wsFooter{position:sticky;bottom:0;z-index:3;background:white;border-top:1px solid var(--line)}
+ .k-side{height:217px;border-bottom:1px solid var(--line)}
+ .k-context{min-height:255px;padding:8px}
+ #kStage{height:225px;flex:none}
+ .k-choose{padding:8px}
+ #kAdjust{justify-content:center}
+ #kSlider{flex-basis:95%}
+ #pgStart{padding:14px;margin:10px;min-height:260px}
+ .pg-photo{height:45dvh}
+ #pgReview{min-height:370px}
+ .pg-foot #pgStatus{flex-basis:100%;white-space:normal}
+ body #pixelDialog .px-body{display:flex;flex-direction:column;flex:none}
+ body #pixelDialog .px-right{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px}
+ body #pixelDialog .px-stage{height:min(85vw,60dvh);min-height:215px;flex:none}
+ body #pixelDialog .px-left{flex:none}
+ body #pixelDialog .px-foot .px-hint{display:none}
+ body #scanDialog .sc-tools{flex-wrap:wrap}
+}
+@media screen and (max-width:369px){
+ #toolbar button,#toolbar #forms{min-width:35px;padding:0 3px}
+ #proof #editProof{font-size:0;gap:0}
+ header button{padding:0 6px}
+}
+@media screen and (max-height:535px) and (max-width:1000px){
+ body>header{height:44px}
+ #mobileNav{padding:2px}
+ #mobileNav button{height:40px;flex-direction:row;gap:5px}
+ body[data-pane=adjust]>main{flex-direction:row}
+ body[data-pane=adjust] .center{flex:1}
+ #toolbar{height:45px}
+ #proof{height:47px;padding:3px 10px}
+ #proofScroll{display:none}
+ #proof .proofTitle h2{display:block}
+ #viewBar{bottom:4px;padding:0}
+}
+@media screen and (max-height:535px) and (min-width:650px) and (max-width:1000px){
+ body[data-pane=canvas] .center{display:grid;grid-template-columns:minmax(325px,1fr) minmax(220px,36%);grid-template-rows:45px 1fr}
+ #toolbar,#stage{grid-column:1}
+ #proof{grid-column:2;grid-row:1/3;height:auto;border-left:1px solid var(--line);padding:5px 9px}
+ #proof .proofTitle{flex-wrap:wrap}
+ #proof .proofTitle h2{display:none}
+ #proofScroll{display:block}
+}

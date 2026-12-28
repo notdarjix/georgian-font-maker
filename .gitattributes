@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.ttf binary
+*.png binary
+*.js linguist-language=JavaScript
+src/opentype.min.js linguist-vendored
